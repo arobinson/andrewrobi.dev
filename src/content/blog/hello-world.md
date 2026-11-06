@@ -17,5 +17,7 @@ so. Expect deep dives on frontend mechanics: how frameworks schedule work,
 what change detection actually costs, why some architectures age well and
 others accumulate debt in installments.
 
-First real post coming soon: what an Angular-shaped mind needs to know when
-learning React.
+The archive starts with my December framework benchmark, republished here from
+Medium. First new post coming soon: that benchmark rerun on current releases,
+with two new frameworks, a rebuilt harness, and corrections to the original
+results.
