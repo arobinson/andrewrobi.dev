@@ -4,9 +4,10 @@ import '../styles/global.css';
 interface Props {
   title: string;
   description?: string;
+  wide?: boolean;
 }
 
-const { title, description = 'Frontend mechanics, measured.' } = Astro.props;
+const { title, description = 'Frontend mechanics, measured.', wide = false } = Astro.props;
 ---
 
 <!doctype html>
@@ -16,17 +17,33 @@ const { title, description = 'Frontend mechanics, measured.' } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <script is:inline>
+      try {
+        const t = localStorage.getItem('theme');
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+      } catch {}
+    </script>
+    <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect x="4" y="16" width="6" height="12" rx="1.5" fill="%230b6e4f"/><rect x="13" y="9" width="6" height="19" rx="1.5" fill="%23149e72"/><rect x="22" y="4" width="6" height="24" rx="1.5" fill="%234ecb9a"/></svg>' />
+    {Astro.site && <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site).href} />}
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="article" />
+    {Astro.site && <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site).href} />}
+    <meta name="twitter:card" content="summary" />
     <link rel="alternate" type="application/rss+xml" title="Andrew Robinson" href="/rss.xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
   </head>
-  <body>
-    <header class="site">
-      <a class="name" href="/">Andrew Robinson</a>
-      <nav>
-        <a href="/blog/">Posts</a>
-        <a href="/rss.xml">RSS</a>
-        <a href="https://github.com/arobinson">GitHub</a>
-      </nav>
+  <body class={wide ? 'wide' : undefined}>
+    <header class="site" id="site-header">
+      <div class="inner">
+        <a class="name" href="/">Andrew Robinson</a>
+        <nav>
+          <a href="/blog/">Posts</a>
+          <a href="/rss.xml">RSS</a>
+          <a href="https://github.com/arobinson">GitHub</a>
+          <button class="theme-toggle" id="theme-toggle" aria-label="Toggle light and dark theme" title="Toggle theme">◐</button>
+        </nav>
+      </div>
     </header>
     <main>
       <slot />
@@ -34,5 +51,31 @@ const { title, description = 'Frontend mechanics, measured.' } = Astro.props;
     <footer class="site">
       Code MIT. Content CC BY 4.0. Measured, not eyeballed.
     </footer>
+    <script is:inline>
+      {
+        const header = document.getElementById('site-header');
+        let lastY = window.scrollY;
+        addEventListener(
+          'scroll',
+          () => {
+            const y = window.scrollY;
+            header.classList.toggle('hidden', y > lastY && y > 80);
+            lastY = y;
+          },
+          { passive: true }
+        );
+      }
+      document.getElementById('theme-toggle').addEventListener('click', () => {
+        const el = document.documentElement;
+        const effective =
+          el.dataset.theme ||
+          (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        const next = effective === 'dark' ? 'light' : 'dark';
+        el.dataset.theme = next;
+        try {
+          localStorage.setItem('theme', next);
+        } catch {}
+      });
+    </script>
   </body>
 </html>

@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import { getCollection, render } from 'astro:content';
 
 export async function getStaticPaths() {
-  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  const posts = await getCollection('blog', ({ data }) => import.meta.env.PROD ? !data.draft : true);
   return posts.map((post) => ({
     params: { slug: post.id },
     props: { post },
@@ -11,20 +11,75 @@ export async function getStaticPaths() {
 }
 
 const { post } = Astro.props;
-const { Content } = await render(post);
+const { Content, headings } = await render(post);
+const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
 ---
 
-<Base title={`${post.data.title} · Andrew Robinson`} description={post.data.description}>
-  <article>
-    <h1>{post.data.title}</h1>
-    <p class="meta">
-      <time datetime={post.data.pubDate.toISOString()}>
-        {post.data.pubDate.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
-      </time>
-      {post.data.updatedDate && (
-        <span> · updated {post.data.updatedDate.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</span>
-      )}
-    </p>
-    <Content />
-  </article>
+<Base title={`${post.data.title} · Andrew Robinson`} description={post.data.description} wide={true}>
+  <div class="post-layout">
+    <article>
+      <h1>{post.data.title}</h1>
+      <p class="meta">
+        <time datetime={post.data.pubDate.toISOString()}>
+          {post.data.pubDate.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })}
+        </time>
+        {post.data.updatedDate && (
+          <span> · updated {post.data.updatedDate.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })}</span>
+        )}
+      </p>
+      <Content />
+      <footer class="post-footer">
+        <p>
+          Thoughts or pushback? <a href="https://www.linkedin.com/in/andrewrwrobinson">Discuss on LinkedIn</a>.
+          Found an error? <a href="https://github.com/arobinson/andrewrobi.dev/issues">Open an issue</a>; corrections get published, not buried.
+        </p>
+      </footer>
+    </article>
+    {toc.length >= 3 && (
+      <aside class="toc" aria-label="Table of contents">
+        <nav>
+          <p class="toc-title">On this page</p>
+          <ul>
+            {toc.map((h) => (
+              <li class={`depth-${h.depth}`}>
+                <a href={`#${h.slug}`}>{h.text}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </aside>
+    )}
+  </div>
 </Base>
+
+<script>
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.toc a')];
+  const pairs: Array<[Element, HTMLAnchorElement]> = [];
+  for (const a of links) {
+    const id = decodeURIComponent(new URL(a.href).hash.slice(1));
+    const h = document.getElementById(id);
+    if (h) pairs.push([h, a]);
+  }
+  if (pairs.length > 0) {
+    let ticking = false;
+    const spy = () => {
+      ticking = false;
+      let active = pairs[0][1];
+      for (const [h, a] of pairs) {
+        if (h.getBoundingClientRect().top <= 130) active = a;
+      }
+      for (const l of links) l.classList.toggle('active', l === active);
+    };
+    addEventListener(
+      'scroll',
+      () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(spy);
+        }
+      },
+      { passive: true }
+    );
+    spy();
+  }
+</script>
