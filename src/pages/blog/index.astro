@@ -2,8 +2,10 @@
 import Base from '../../layouts/Base.astro';
 import { getCollection } from 'astro:content';
 
+const freshness = (data: { pubDate: Date; updatedDate?: Date }) =>
+  (data.updatedDate ?? data.pubDate).valueOf();
 const posts = (await getCollection('blog', ({ data }) => import.meta.env.PROD ? !data.draft : true))
-  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+  .sort((a, b) => freshness(b.data) - freshness(a.data));
 ---
 
 <Base title="Posts · Andrew Robinson">
@@ -15,6 +17,11 @@ const posts = (await getCollection('blog', ({ data }) => import.meta.env.PROD ? 
         <time datetime={post.data.pubDate.toISOString()}>
           {post.data.pubDate.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' })}
         </time>
+        {post.data.updatedDate && (
+          <span class="post-updated">
+            updated {post.data.updatedDate.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' })}
+          </span>
+        )}
         {post.data.description && <p class="post-desc">{post.data.description}</p>}
       </li>
     ))}

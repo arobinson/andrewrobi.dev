@@ -556,6 +556,15 @@ ul.post-list time {
   font-variant-numeric: tabular-nums;
 }
 
+ul.post-list .post-updated {
+  grid-column: 2;
+  justify-self: end;
+  color: var(--accent);
+  white-space: nowrap;
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+}
+
 ul.post-list .post-desc {
   grid-column: 1 / -1;
   margin: 0;
@@ -590,5 +599,10 @@ ul.post-list .post-desc {
   }
   ul.post-list time {
     order: 3;
+  }
+  ul.post-list .post-updated {
+    grid-column: 1;
+    justify-self: start;
+    order: 4;
   }
 }
