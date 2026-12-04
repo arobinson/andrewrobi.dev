@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "dev",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["astro", "dev", "--port", "4321"],
+      "port": 4321
+    },
+    {
+      "name": "chart-preview",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-m", "http.server", "4173", "-d", "/private/tmp/claude-501/-Users-andrew-Development-andrewrobi-dev--claude-worktrees-angry-shamir-c516eb/5fc92cfe-37d4-433b-adcd-4546c03ff47b/scratchpad"],
+      "port": 4173
+    }
+  ]
+}

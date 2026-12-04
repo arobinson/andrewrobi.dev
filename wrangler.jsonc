@@ -1,8 +1,12 @@
 {
-  // Cloudflare Workers config: serve the Astro build output as static assets.
+  // Cloudflare Workers config: serve the Astro build output as static assets,
+  // with a small Worker script answering the benchmark demo API
+  // (/demos/2026-11/api/*); every other request falls through to assets.
   "name": "andrewrobi-dev",
   "compatibility_date": "2025-10-01",
+  "main": "worker/index.js",
   "assets": {
-    "directory": "./dist"
+    "directory": "./dist",
+    "binding": "ASSETS"
   }
 }

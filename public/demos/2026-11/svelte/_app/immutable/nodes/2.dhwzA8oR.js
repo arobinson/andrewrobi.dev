@@ -1,0 +1,1 @@
+import{C as e,K as t,T as n,_ as r,n as i,q as a}from"../chunks/DxLP_14l.js";import"../chunks/Ba3hELkE.js";import{a as o}from"../chunks/CXztI2D6.js";import{t as s}from"../chunks/BSvfrpeG.js";import"../chunks/DBeaV5g2.js";var c=n(`<p>Redirecting to product list...</p>`);function l(n,l){a(l,!1),r(()=>{s(o(`/list`),{replace:!0})}),i();var u=c();e(n,u),t()}export{l as component};
