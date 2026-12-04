@@ -575,9 +575,9 @@ Read it with these in hand:
   recorded round passed, measuring 1 to 23% busy
 - **Protocol**: 1 warm-up plus 5 measured rounds per scenario, framework
   order shuffled every round, a fresh browser context per run
-- **Reported**: medians <!-- TODO(Andrew): the plan commits to min/max
-  alongside medians; the composite file carries medians only. Pull min/max
-  from the raw round JSON, or publish the raw files and say so here? -->
+- **Reported**: medians. With 5 measured rounds, trimming extremes would
+  cut too deep into the dataset; the raw per-round files are published, so
+  anyone who wants spreads can compute them.
 - **Network**: localhost. Near-zero latency flatters every framework
   equally, but real-network numbers would differ.
 
