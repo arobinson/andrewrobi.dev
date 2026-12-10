@@ -3,6 +3,7 @@ title: "Frontend Framework Performance, Remeasured"
 description: "The December benchmark rerun on current releases: Vue and Preact join the ranking, Vue Vapor and Solid 2 preview, and corrections that favored some frameworks and hurt others."
 pubDate: 2026-12-03
 tags: ["benchmark", "performance", "angular", "react", "solid", "svelte", "lit", "vue", "preact"]
+ogImage: /og/frontend-framework-comparison-2026-11.png
 ---
 
 This benchmark exists because of a problem at work. The Angular application

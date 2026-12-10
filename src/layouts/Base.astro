@@ -5,9 +5,11 @@ interface Props {
   title: string;
   description?: string;
   wide?: boolean;
+  image?: string;
 }
 
-const { title, description = 'Frontend mechanics, measured.', wide = false } = Astro.props;
+const { title, description = 'Frontend mechanics, measured.', wide = false, image } = Astro.props;
+const imageUrl = image && Astro.site ? new URL(image, Astro.site).href : image;
 ---
 
 <!doctype html>
@@ -29,7 +31,11 @@ const { title, description = 'Frontend mechanics, measured.', wide = false } = A
     <meta property="og:description" content={description} />
     <meta property="og:type" content="article" />
     {Astro.site && <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site).href} />}
-    <meta name="twitter:card" content="summary" />
+    {imageUrl && <meta property="og:image" content={imageUrl} />}
+    {imageUrl && <meta property="og:image:width" content="1200" />}
+    {imageUrl && <meta property="og:image:height" content="630" />}
+    <meta name="twitter:card" content={imageUrl ? 'summary_large_image' : 'summary'} />
+    {imageUrl && <meta name="twitter:image" content={imageUrl} />}
     <link rel="alternate" type="application/rss+xml" title="Andrew Robinson" href="/rss.xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
   </head>

@@ -15,7 +15,7 @@ const { Content, headings } = await render(post);
 const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
 ---
 
-<Base title={`${post.data.title} · Andrew Robinson`} description={post.data.description} wide={true}>
+<Base title={`${post.data.title} · Andrew Robinson`} description={post.data.description} wide={true} image={post.data.ogImage}>
   <div class="post-layout">
     <article>
       <h1>{post.data.title}</h1>
