@@ -3,7 +3,6 @@ title: "Frontend Framework Performance Comparison"
 description: "Five frameworks, one business-scale application, every scenario measured: Angular, React, Svelte, Solid, and Lit. The December 2025 original."
 pubDate: 2025-12-14
 tags: ["benchmark", "performance", "angular", "react", "solid", "svelte", "lit"]
-draft: true
 ---
 
 > **Note:** Originally published on
