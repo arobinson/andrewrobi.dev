@@ -3,6 +3,7 @@ title: "The Code Was Never the Asset"
 description: "Code records what software does, not what it was supposed to do or why. Keeping that second record was too much work for most teams. AI changes the cost."
 pubDate: 2026-12-25
 tags: ["ai", "requirements", "documentation", "software-design"]
+ogImage: /og/the-code-was-never-the-asset.png
 ---
 
 Years ago I was on a team that could find the bugs in its product and could

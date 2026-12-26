@@ -16,22 +16,41 @@ const sharp = createRequire(astroDir)('sharp');
 
 const FONT = 'Helvetica Neue, Helvetica, Arial, sans-serif';
 
+const BARS = `<g opacity="0.55">
+    <rect x="986" y="340" width="46" height="170" rx="9" fill="#0b6e4f"/>
+    <rect x="1050" y="265" width="46" height="245" rx="9" fill="#149e72"/>
+    <rect x="1114" y="190" width="46" height="320" rx="9" fill="#4ecb9a"/>
+  </g>`;
+
+// Lines of code with one highlighted: the recorded reason.
+const CODE_LINES = `<g opacity="0.55">
+    <rect x="860" y="190" width="220" height="26" rx="9" fill="#3a434c"/>
+    <rect x="900" y="248" width="260" height="26" rx="9" fill="#4ecb9a"/>
+    <rect x="900" y="306" width="180" height="26" rx="9" fill="#3a434c"/>
+    <rect x="940" y="364" width="200" height="26" rx="9" fill="#3a434c"/>
+    <rect x="900" y="422" width="130" height="26" rx="9" fill="#3a434c"/>
+    <rect x="860" y="480" width="90" height="26" rx="9" fill="#3a434c"/>
+  </g>`;
+
 const cards = [
   {
     out: 'public/og/frontend-framework-comparison-2026-11.png',
     titleLines: ['Frontend Framework', 'Performance, Remeasured'],
     sub: '9 frameworks · 8 scenarios · one app · versioned results',
+    art: BARS,
+  },
+  {
+    out: 'public/og/the-code-was-never-the-asset.png',
+    titleLines: ['The Code Was', 'Never the Asset'],
+    sub: 'Requirements, reasons, and what AI changes',
+    art: CODE_LINES,
   },
 ];
 
-const svg = ({ titleLines, sub }) => `
+const svg = ({ titleLines, sub, art }) => `
 <svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg">
   <rect width="1200" height="630" fill="#14171a"/>
-  <g opacity="0.55">
-    <rect x="986" y="340" width="46" height="170" rx="9" fill="#0b6e4f"/>
-    <rect x="1050" y="265" width="46" height="245" rx="9" fill="#149e72"/>
-    <rect x="1114" y="190" width="46" height="320" rx="9" fill="#4ecb9a"/>
-  </g>
+  ${art}
   ${titleLines
     .map(
       (line, i) =>
